@@ -1,13 +1,14 @@
-import React from "react";
+// src/main.jsx
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App";
 import "./index.css";
-import { TodoProvider } from "./features/todo/TodoProvider";
+import App from "./App.jsx";
+import { TodoProvider } from "./context/todo";
 
 createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
+  <StrictMode>
     <TodoProvider>
       <App />
     </TodoProvider>
-  </React.StrictMode>
+  </StrictMode>
 );

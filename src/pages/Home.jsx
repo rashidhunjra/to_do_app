@@ -1,8 +1,9 @@
+// src/pages/Home.jsx
 import React from "react";
 import Navbar from "../components/navbar/Navbar";
 import TaskInput from "../components/task/TaskInput";
 import TaskList from "../components/task/TaskList";
-import { useTodo } from "../features/todo";
+import useTodo from "../context/todo";
 
 export default function Home() {
   const { filteredTasks, filter, setFilter } = useTodo();
@@ -11,10 +12,11 @@ export default function Home() {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1 px-4 py-8">
-        <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow p-6">
-          <h1 className="text-2xl font-semibold mb-4">Tasks</h1>
+        <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow p-6">
+          <h1 className="text-2xl font-semibold mb-4">DailyBoard</h1>
           <TaskInput />
           <TaskList tasks={filteredTasks} />
+
           <div className="mt-4 flex gap-2">
             <button
               onClick={() => setFilter("ALL")}
@@ -26,6 +28,7 @@ export default function Home() {
             >
               All
             </button>
+
             <button
               onClick={() => setFilter("ACTIVE")}
               className={`px-3 py-1 rounded ${
@@ -36,6 +39,7 @@ export default function Home() {
             >
               Active
             </button>
+
             <button
               onClick={() => setFilter("COMPLETED")}
               className={`px-3 py-1 rounded ${
@@ -45,12 +49,6 @@ export default function Home() {
               }`}
             >
               Completed
-            </button>
-            <button
-              onClick={() => {}}
-              className="ml-auto text-sm text-gray-500"
-            >
-              {/* placeholder for future actions */}
             </button>
           </div>
         </div>
